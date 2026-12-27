@@ -1,50 +1,46 @@
-<div align="center">
+# EasyScreenplay
 
-# 🎬 EasyScreenplay
+A writing app for film scripts. It runs in the browser, formats every line
+while you type, and keeps working without internet.
 
-### Write and format screenplays in your browser — no software to install
+- Open it: https://clmpnn.github.io/EasyScreenplay/
+- All keyboard shortcuts: [docs/keyboard.md](docs/keyboard.md)
+- What changed: [CHANGELOG.md](CHANGELOG.md)
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge&logo=googlechrome&logoColor=white)](https://clmpnn.github.io/EasyScreenplay/)
-[![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?style=for-the-badge&logo=github)](https://pages.github.com/)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+## What it does
 
-[**🌐 Open the app →**](https://clmpnn.github.io/EasyScreenplay/)
+- Formats scene headings, action, names, dialogue and transitions
+- Estimates the page count and completes character names
+- Checks the script with 35 rules and explains each finding
+- Opens and saves Fountain, Final Draft (.fdx) and plain text
+- Prints to PDF through the browser
+- Reads the script aloud, with a voice for each character
+- Includes a searchable guide to writing scripts
+- Saves in your own browser, with a backup to one file
 
-</div>
+## How it is built
 
----
+- Plain JavaScript, HTML and CSS, with no framework
+- `build.py` joins the files in `src` into one `index.html`
+- A service worker keeps a copy for use without internet
+- 61 browser checks, written in Python with Playwright
 
-## 📖 About
+## Run it on your machine
 
-**EasyScreenplay** is a free, browser-based tool for writing screenplays with proper industry formatting — scene headings, action lines, character names, dialogue, and transitions — applied automatically as you type.
+    git clone https://github.com/clmpnn/EasyScreenplay.git
+    cd EasyScreenplay
+    python -m http.server 8000
 
-## ✨ Features
+Then open http://localhost:8000.
 
-- 🎞️ Automatic screenplay formatting (sluglines, action, dialogue, transitions)
-- 💾 Save and reload scripts locally in your browser
-- 📤 Export to PDF / plain text
-- ⌨️ Keyboard-driven writing flow, no mouse required for common actions
-- 🌙 Distraction-free writing view
+## Run the checks
 
-## 🚀 Live Demo
+    pip install playwright
+    playwright install chromium
+    python tests/test_app.py
+    python tests/test_pages.py
 
-👉 **[clmpnn.github.io/EasyScreenplay](https://clmpnn.github.io/EasyScreenplay/)**
+## License
 
-## 🛠️ Getting Started
-
-```bash
-git clone [https://github.com/clmpnn/EasyScreenplay.git](https://github.com/clmpnn/EasyScreenplay.git)
-cd EasyScreenplay
-# open index.html directly, or serve locally:
-python -m http.server 8000
-```
-
-## 📄 License
-
-Released under the MIT License.
-
----
-
-<div align="center">
-Fade in. Start writing.
-</div>
+Copyright 2026 Claudia. All rights reserved. The code is public to read,
+but it is not open source. See [LICENSE](LICENSE).
