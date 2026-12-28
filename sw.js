@@ -3,7 +3,7 @@
    installable. VERSION is written by build.py from a hash of index.html, so a
    rebuild invalidates the old cache and nothing else does.
    Does nothing at all when the file is opened from disk (file://). */
-var VERSION = '7bf701fd065a';
+var VERSION = '7ff1879aee7e';
 var CACHE = 'easyscreenplay-' + VERSION;
 var SHELL = [
   './',

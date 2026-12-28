@@ -54,7 +54,7 @@ a{color:inherit}
 
 /* ── 10-base.css ── */
 /* ─────────────────────────────────────────────────────────────
-   ZERO TO FUNDED — a working desk, not a document.
+   EASYSCREENPLAY — a working desk, not a document.
    Palette drawn from production script revision pages:
    white → blue → pink → yellow → green → goldenrod.
    Blue (first revision) is the accent; goldenrod rules the zones.
@@ -3558,7 +3558,7 @@ bad makeup and bathroom slippers.
 <li class="task"><label><input data-task="t22" type="checkbox"/><span>File under 5 MB (the common contest cap)</span></label></li>
 </ul>
 <details class="fold" id="diagnosis-exam-a--the-broken-page-day-25"><summary>Open to test yourself — nine errors on one page, find them all<span class="foldnote">fold</span></summary>
-<h3 class="foldh" id="h-diagnosis-exam-a--the-broken-page-day-25">Diagnosis Exam A — the broken page (Day 25)</h3>
+<h3 class="foldh" id="h-diagnosis-exam-a--the-broken-page-day-25">Diagnosis Exam A — the broken page</h3>
 </details>
 <details class="fold" id="diagnosis-exam-b"><summary>Open for the second exam<span class="foldnote">fold</span></summary>
 <h3 class="foldh" id="h-diagnosis-exam-b">Diagnosis Exam B</h3>
@@ -3714,7 +3714,7 @@ bad makeup and bathroom slippers.
 <section class="sec" id="read">
   <header class="sec-head">
     <h2>How to read a script</h2>
-    <p class="sec-meta">From week 1, forever · Two passes per script</p>
+    <p class="sec-meta">From the start, forever · Two passes per script</p>
     <p class="sec-stand">The other half of learning this. Read like a writer, not an audience.</p>
   </header>
   <div class="sec-body">
@@ -5780,10 +5780,11 @@ Z.alignBlocks = function(A, B){
 
 
 /* ══ 40 · the format doctor ═════════════════════════════════════════════
-   Runs the twelve mistakes's twelve craft mistakes (the nine a machine can see), Riley's
-   presentation rules from the rulebook, and the dialogue and subtext search-and-destroy list
-   against the pages on the practice page. Every hit names the rule and the
-   step it comes from. It flags; you decide — "check" means look, not fix.  */
+   Checks a script against the 35 rules in the table R below. Some come from the
+   guide's twelve mistakes (the nine that a program can see), the others from its
+   rulebook and its section on dialogue. Every finding says what is wrong, why it
+   matters and where the guide explains it. "fix" is a mistake, "check" means look
+   at it, and "info" is only worth knowing. The writer decides.  */
 (function(){
   /* A name is bounded by anything that is not a letter or a digit — in any
      alphabet. \b only knows ASCII, so ÉLODIE could never be found in an action
@@ -5831,7 +5832,7 @@ Z.alignBlocks = function(A, B){
   }
   function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
-  /* rule table: id, sev, cat, mistake (the twelve mistakes #), title, why */
+  /* id: severity, category, number in the guide's twelve mistakes (0: none), title, why */
   var R = {
     wall:     ['fix',   'action',   1,  'Wall of gray — an action block over 4 lines', 'One beat per paragraph, ≤4 lines. White space is pacing. (' + L('mistakes', 'mistake #1') + ')'],
     wesee:    ['fix',   'action',   2,  '"We see / we hear"', 'Delete the instruction and show the thing: not "We see Marcus walk" but "Marcus walks." (' + L('mistakes', 'mistake #2') + ')'],
@@ -6018,7 +6019,7 @@ Z.alignBlocks = function(A, B){
     var k = Object.keys(present).length, s = 12 - k;
     var verdict = k === 0 ? 'none of the nine a machine can see' : (s >= 10 ? 'fix the ' + (k === 1 ? 'one' : 'two') : 'one more pass');
     return {score: s, present: Object.keys(present).map(Number).sort(function(a, b){ return a - b; }),
-      label: k === 0 ? 'the twelve mistakes score: 12 clean* — ' + verdict : 'the twelve mistakes score: ' + s + '/12 — ' + verdict};
+      label: k === 0 ? '12 of 12 clean* — ' + verdict : s + ' of 12 clean — ' + verdict};
   }
 
   Z.doctor = {
@@ -6932,7 +6933,7 @@ Z.alignBlocks = function(A, B){
       {q: '"Fine. Great idea. Let\'s do it your way, like always."', a: 4, why: 'Yes, as a weapon.'}
     ]};
 
-  D.mistakes = {title: 'Which of the twelve?', pass: 10, intro: 'Each snippet commits exactly one of the twelve mistakes\'s twelve craft mistakes. Name it.',
+  D.mistakes = {title: 'Which of the twelve?', pass: 10, intro: 'Each snippet makes exactly one of the twelve mistakes. Name it.',
     options: ['1 Wall of gray', '2 Camera direction', '3 Inner state', '4 On-the-nose speech', '5 Empty scene', '6 Late-arriving scene', '7 Overstayed ending', '8 Passive protagonist', '9 Invisible antagonist', '10 Functional names', '11 Wrong extension', '12 Format hand-me-downs'],
     items: [
       {q: 'A nine-line action paragraph describing the office, the weather, the protagonist\'s outfit and her morning.', a: 0, why: 'One beat per paragraph, ≤4 lines.'},
@@ -6967,7 +6968,7 @@ Z.alignBlocks = function(A, B){
     items: [
       {q: '<ol class="scene-lines"><li>A knock. Tom opens the door.</li><li>TOM: Oh — hi. Come in.</li><li>JEN: Thanks. Nice place.</li><li>Tom pours two drinks.</li><li>JEN: I found your name in his phone.</li><li>Tom stops pouring.</li></ol>Which is the <b>first</b> line this scene actually needs?', options: ['1', '2', '3', '4', '5'], a: 3, why: 'Enter on line 4 — Tom already pouring, motion already happening — and let Jen\'s first line be the real negotiation. The knock and the greetings are an arrival (mistake #6).'},
       {q: '<ol class="scene-lines"><li>JEN: Did you know?</li><li>TOM: …Yes.</li><li>Jen picks up her coat.</li><li>JEN: I should go.</li><li>TOM: Jen, wait —</li><li>JEN: Goodbye, Tom.</li><li>She leaves. He stands there.</li></ol>Which is the <b>last</b> line this scene needs?', options: ['2', '3', '4', '6', '7'], a: 1, why: 'End on line 3. The change is "Yes"; the coat is her answer. Everything after is the goodbye nobody needs — the cut to the next scene carries her exit (mistake #7).'},
-      {q: '<ol class="scene-lines"><li>Kenji wheels his bike into the garage.</li><li>He locks it to a pole.</li><li>He walks to the lift.</li><li>He checks the address on his phone. Checks the building.</li><li>He takes out an envelope. Looks at it one beat too long.</li><li>Goes in.</li></ol>Which is the <b>first</b> line this scene needs?', options: ['1', '2', '3', '4', '5'], a: 3, why: 'Line 4 — the uncertainty. Wheeling, locking and walking are an arrival. (the page in six shapes\'s version keeps the lock because it sits after the doubt: the pause becomes a decision.)'}
+      {q: '<ol class="scene-lines"><li>Kenji wheels his bike into the garage.</li><li>He locks it to a pole.</li><li>He walks to the lift.</li><li>He checks the address on his phone. Checks the building.</li><li>He takes out an envelope. Looks at it one beat too long.</li><li>Goes in.</li></ol>Which is the <b>first</b> line this scene needs?', options: ['1', '2', '3', '4', '5'], a: 3, why: 'Line 4 — the uncertainty. Wheeling, locking and walking are an arrival. (The version in the guide keeps the lock because it sits after the doubt: the pause becomes a decision.)'}
     ]};
 
   /* ══ writing the pages · the keys: a state-machine drill ══ */

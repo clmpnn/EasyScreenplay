@@ -1,8 +1,9 @@
 /* ══ 40 · the format doctor ═════════════════════════════════════════════
-   Runs the twelve mistakes's twelve craft mistakes (the nine a machine can see), Riley's
-   presentation rules from the rulebook, and the dialogue and subtext search-and-destroy list
-   against the pages on the practice page. Every hit names the rule and the
-   step it comes from. It flags; you decide — "check" means look, not fix.  */
+   Checks a script against the 35 rules in the table R below. Some come from the
+   guide's twelve mistakes (the nine that a program can see), the others from its
+   rulebook and its section on dialogue. Every finding says what is wrong, why it
+   matters and where the guide explains it. "fix" is a mistake, "check" means look
+   at it, and "info" is only worth knowing. The writer decides.  */
 (function(){
   /* A name is bounded by anything that is not a letter or a digit — in any
      alphabet. \b only knows ASCII, so ÉLODIE could never be found in an action
@@ -50,7 +51,7 @@
   }
   function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
-  /* rule table: id, sev, cat, mistake (the twelve mistakes #), title, why */
+  /* id: severity, category, number in the guide's twelve mistakes (0: none), title, why */
   var R = {
     wall:     ['fix',   'action',   1,  'Wall of gray — an action block over 4 lines', 'One beat per paragraph, ≤4 lines. White space is pacing. (' + L('mistakes', 'mistake #1') + ')'],
     wesee:    ['fix',   'action',   2,  '"We see / we hear"', 'Delete the instruction and show the thing: not "We see Marcus walk" but "Marcus walks." (' + L('mistakes', 'mistake #2') + ')'],
@@ -237,7 +238,7 @@
     var k = Object.keys(present).length, s = 12 - k;
     var verdict = k === 0 ? 'none of the nine a machine can see' : (s >= 10 ? 'fix the ' + (k === 1 ? 'one' : 'two') : 'one more pass');
     return {score: s, present: Object.keys(present).map(Number).sort(function(a, b){ return a - b; }),
-      label: k === 0 ? 'the twelve mistakes score: 12 clean* — ' + verdict : 'the twelve mistakes score: ' + s + '/12 — ' + verdict};
+      label: k === 0 ? '12 of 12 clean* — ' + verdict : s + ' of 12 clean — ' + verdict};
   }
 
   Z.doctor = {

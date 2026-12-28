@@ -199,7 +199,7 @@
       {q: '"Fine. Great idea. Let\'s do it your way, like always."', a: 4, why: 'Yes, as a weapon.'}
     ]};
 
-  D.mistakes = {title: 'Which of the twelve?', pass: 10, intro: 'Each snippet commits exactly one of the twelve mistakes\'s twelve craft mistakes. Name it.',
+  D.mistakes = {title: 'Which of the twelve?', pass: 10, intro: 'Each snippet makes exactly one of the twelve mistakes. Name it.',
     options: ['1 Wall of gray', '2 Camera direction', '3 Inner state', '4 On-the-nose speech', '5 Empty scene', '6 Late-arriving scene', '7 Overstayed ending', '8 Passive protagonist', '9 Invisible antagonist', '10 Functional names', '11 Wrong extension', '12 Format hand-me-downs'],
     items: [
       {q: 'A nine-line action paragraph describing the office, the weather, the protagonist\'s outfit and her morning.', a: 0, why: 'One beat per paragraph, ≤4 lines.'},
@@ -234,7 +234,7 @@
     items: [
       {q: '<ol class="scene-lines"><li>A knock. Tom opens the door.</li><li>TOM: Oh — hi. Come in.</li><li>JEN: Thanks. Nice place.</li><li>Tom pours two drinks.</li><li>JEN: I found your name in his phone.</li><li>Tom stops pouring.</li></ol>Which is the <b>first</b> line this scene actually needs?', options: ['1', '2', '3', '4', '5'], a: 3, why: 'Enter on line 4 — Tom already pouring, motion already happening — and let Jen\'s first line be the real negotiation. The knock and the greetings are an arrival (mistake #6).'},
       {q: '<ol class="scene-lines"><li>JEN: Did you know?</li><li>TOM: …Yes.</li><li>Jen picks up her coat.</li><li>JEN: I should go.</li><li>TOM: Jen, wait —</li><li>JEN: Goodbye, Tom.</li><li>She leaves. He stands there.</li></ol>Which is the <b>last</b> line this scene needs?', options: ['2', '3', '4', '6', '7'], a: 1, why: 'End on line 3. The change is "Yes"; the coat is her answer. Everything after is the goodbye nobody needs — the cut to the next scene carries her exit (mistake #7).'},
-      {q: '<ol class="scene-lines"><li>Kenji wheels his bike into the garage.</li><li>He locks it to a pole.</li><li>He walks to the lift.</li><li>He checks the address on his phone. Checks the building.</li><li>He takes out an envelope. Looks at it one beat too long.</li><li>Goes in.</li></ol>Which is the <b>first</b> line this scene needs?', options: ['1', '2', '3', '4', '5'], a: 3, why: 'Line 4 — the uncertainty. Wheeling, locking and walking are an arrival. (the page in six shapes\'s version keeps the lock because it sits after the doubt: the pause becomes a decision.)'}
+      {q: '<ol class="scene-lines"><li>Kenji wheels his bike into the garage.</li><li>He locks it to a pole.</li><li>He walks to the lift.</li><li>He checks the address on his phone. Checks the building.</li><li>He takes out an envelope. Looks at it one beat too long.</li><li>Goes in.</li></ol>Which is the <b>first</b> line this scene needs?', options: ['1', '2', '3', '4', '5'], a: 3, why: 'Line 4 — the uncertainty. Wheeling, locking and walking are an arrival. (The version in the guide keeps the lock because it sits after the doubt: the pause becomes a decision.)'}
     ]};
 
   /* ══ writing the pages · the keys: a state-machine drill ══ */
