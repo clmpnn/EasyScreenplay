@@ -43,7 +43,7 @@ jobs:
         run: python3 build.py --site "${{ steps.pages.outputs.base_url }}"
 
       - name: Keep the build machinery out of the published site
-        run: rm -rf tools tests .github src build.py init-repo.cmd init-repo.sh
+        run: rm -rf tools tests .github src build.py
 
       - uses: actions/upload-pages-artifact@v3
         with:
