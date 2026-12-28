@@ -54,12 +54,12 @@ async def main():
           return {n: t.length, empty: t.filter(function(e){ return !e.children.length; }).map(function(e){ return e.dataset.tool; })};
         })()""")
         chk(r['n'] >= 25 and not r['empty'], 'every tool renders', r)
-        gone = await pg.evaluate("""(() => {
+        raw = await pg.evaluate("""(() => {
           var txt = document.body.innerText;
-          return ['Michener', 'MFA', 'sixty-seven', 'recommender', 'statement of purpose',
-                  'thirty-day map', 'recall', 'Step 1 ·'].filter(function(w){ return txt.indexOf(w) > -1; });
+          return ['{{', '}}', 'undefined', 'NaN', '[object Object]', 'TODO', 'Lorem ipsum']
+            .filter(function(w){ return txt.indexOf(w) > -1; });
         })()""")
-        chk(not gone, 'nothing left of the campaign', gone)
+        chk(not raw, 'no placeholder or broken value is left in the text', raw)
 
         # ── the editor ────────────────────────────────────────────────
         keys = await pg.evaluate("""(() => {
@@ -232,10 +232,8 @@ async def main():
         await ctx.close()
 
         # ── every internal link has somewhere to go ──────────────────────
-        # Sections were cut when this tool was lifted out of a larger file, and
-        # twelve of the doctor's rule references went on pointing at ids that no
-        # longer existed. A link that silently does nothing is invisible without
-        # this check, so it is a check.
+        # Once, sections were removed from the guide and 23 links still pointed at
+        # them. A dead link like that shows no error, so nobody noticed.
         ctx, pg, errs = await page(b)
         dead = await pg.evaluate("""(() => {
           const have = new Set([...document.querySelectorAll('[id]')].map(e => e.id));

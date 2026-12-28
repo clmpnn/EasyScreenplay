@@ -1,11 +1,13 @@
-name: Publish to GitHub Pages
+name: Test and publish
 
-# Builds index.html from src/ and publishes the folder. Pushing to main is all
-# it takes; nothing here touches your working copy.
+# Builds index.html from src/, runs all 61 checks in a real browser, and publishes
+# the folder. If a check fails, the site stays as it was. A pull request only runs
+# the checks.
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,30 +15,41 @@ permissions:
   pages: write
   id-token: write
 
-# one deploy at a time; a newer push waits rather than racing
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.x'
+          python-version: '3.13'
 
-      - name: Check the committed index.html matches src/
+      - name: Check that the committed page matches src/
         run: |
-          cp index.html /tmp/committed.html
           python3 build.py
-          if ! diff -q /tmp/committed.html index.html > /dev/null; then
-            echo "::warning::index.html was out of date with src/ — the deployed site uses the freshly built one."
-          fi
+          git diff --exit-code --stat index.html sw.js
 
-      - uses: actions/configure-pages@v5
+      - name: Install the browser
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - run: python3 tests/test_app.py
+      - run: python3 tests/test_pages.py /EasyScreenplay/
+
+  build:
+    needs: checks
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - uses: actions/configure-pages@v6
         id: pages
 
       - name: Build with absolute social-card and canonical URLs
@@ -45,16 +58,20 @@ jobs:
       - name: Keep the build machinery out of the published site
         run: rm -rf tools tests .github src build.py
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # one publish at a time; a newer push waits for the older one
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
