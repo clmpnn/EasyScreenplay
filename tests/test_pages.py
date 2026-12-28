@@ -21,7 +21,7 @@ def chk(c, label, extra=''):
     (ok if c else bad).append(label + (' — ' + str(extra) if extra else ''))
 
 # The page asks Google Fonts for four faces. A machine with no route to the
-# internet (this container, a plane, a locked-down office) refuses that request
+# internet (a plane, a locked-down office) refuses that request
 # and Chromium logs it. That is the fallback stack doing its job, not a fault,
 # so it is not counted — anything else is.
 BLOCKED = ('ERR_FAILED', 'ERR_TUNNEL_CONNECTION_FAILED', 'ERR_NAME_NOT_RESOLVED',
@@ -159,7 +159,14 @@ async def main():
         deep = await b.new_context(viewport={'width': 1280, 'height': 900})
         dp = await deep.new_page()
         await dp.goto(site + '#format')
-        await dp.wait_for_timeout(900)
+        # The page scrolls smoothly, and a slow machine needs longer for it. So this
+        # waits for the section itself, and gives up after five seconds.
+        try:
+            await dp.wait_for_function(
+                "Math.abs(document.getElementById('format').getBoundingClientRect().top) < 400",
+                timeout=5000)
+        except Exception:
+            pass    # the check below says what was wrong
         d = await dp.evaluate("""(() => {
           const t = document.getElementById('format');
           const r = t ? t.getBoundingClientRect() : null;
