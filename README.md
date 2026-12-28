@@ -1,11 +1,15 @@
 # EasyScreenplay
 
+[![Test and publish](https://github.com/clmpnn/EasyScreenplay/actions/workflows/pages.yml/badge.svg)](https://github.com/clmpnn/EasyScreenplay/actions/workflows/pages.yml)
+
 A writing app for film scripts. It runs in the browser, formats every line
 while you type, and keeps working without internet.
 
 - Open it: https://clmpnn.github.io/EasyScreenplay/
 - All keyboard shortcuts: [docs/keyboard.md](docs/keyboard.md)
 - What changed: [CHANGELOG.md](CHANGELOG.md)
+
+![The writing page with a short scene. Beside it, the format doctor has found "We see" and a verb that may be in the past, and says how to fix them.](assets/screenshot.png)
 
 ## What it does
 
@@ -23,7 +27,14 @@ while you type, and keeps working without internet.
 - Plain JavaScript, HTML and CSS, with no framework
 - `build.py` joins the files in `src` into one `index.html`
 - A service worker keeps a copy for use without internet
-- 61 browser checks, written in Python with Playwright
+- 61 browser checks, written in Python with Playwright. GitHub runs them on every
+  push, and publishes the site only if all of them pass.
+
+If you have two minutes, these show the project best:
+
+- [The 35 rules of the format check](src/js/40-doctor.js)
+- [The checks for the published site](tests/test_pages.py), with the network turned off
+- [The bugs that were found and fixed](CHANGELOG.md#fixed)
 
 ## Run it on your machine
 
