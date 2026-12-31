@@ -1,0 +1,2 @@
+# build.py makes index.html from the files in src, so GitHub counts only src.
+index.html linguist-generated=true
